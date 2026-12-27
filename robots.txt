@@ -1,3 +1,5 @@
+
 User-agent: *
 Allow: /
-Sitemap: https://SEU-SITE.vercel.app/sitemap.xml
+
+Sitemap: https://albetinho2006-pixel-freetoolbox.vercel.app/sitemap.xml
