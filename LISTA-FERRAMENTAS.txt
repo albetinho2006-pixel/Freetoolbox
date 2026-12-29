@@ -1,0 +1,70 @@
+01. Cortar imagens [Imagens] - cortar-imagens.html
+02. Rodar imagens [Imagens] - rodar-imagens.html
+03. Espelhar imagens [Imagens] - espelhar-imagens.html
+04. Converter imagem para preto e branco [Imagens] - preto-e-branco.html
+05. Ajustar brilho e contraste [Imagens] - brilho-contraste.html
+06. Desfocar imagem [Imagens] - desfocar-imagem.html
+07. Adicionar texto à imagem [Imagens] - texto-em-imagem.html
+08. Adicionar marca de água à imagem [Imagens] - marca-de-agua-imagem.html
+09. Extrair paleta de cores [Imagens] - paleta-imagem.html
+10. Identificar cores da imagem [Imagens] - identificar-cores.html
+11. Criar favicon [Imagens] - criar-favicon.html
+12. Consultar metadados de imagem [Imagens] - metadados-imagem.html
+13. Eliminar páginas de PDF [PDF] - eliminar-paginas-pdf.html
+14. Reordenar páginas de PDF [PDF] - reordenar-paginas-pdf.html
+15. Duplicar páginas de PDF [PDF] - duplicar-paginas-pdf.html
+16. Extrair páginas selecionadas [PDF] - extrair-paginas-pdf.html
+17. Adicionar números às páginas [PDF] - numerar-paginas-pdf.html
+18. Adicionar marca de água a PDF [PDF] - marca-agua-pdf.html
+19. Assinar PDF com desenho [PDF] - assinar-pdf.html
+20. Anotar PDF [PDF] - anotar-pdf.html
+21. Adicionar texto a PDF [PDF] - adicionar-texto-pdf.html
+22. Inserir imagem em PDF [PDF] - inserir-imagem-pdf.html
+23. Cortar margens de PDF [PDF] - cortar-margens-pdf.html
+24. Consultar metadados de PDF [PDF] - metadados-pdf.html
+25. Ordenar linhas alfabeticamente [Texto] - ordenar-linhas.html
+26. Remover linhas duplicadas [Texto] - remover-linhas-duplicadas.html
+27. Inverter texto [Texto] - inverter-texto.html
+28. Inverter ordem das palavras [Texto] - inverter-palavras.html
+29. Contador de linhas [Texto] - contador-linhas.html
+30. Adicionar números às linhas [Texto] - numerar-linhas.html
+31. Remover linhas vazias [Texto] - remover-linhas-vazias.html
+32. Localizar e substituir texto [Texto] - localizar-substituir.html
+33. Gerador de Slug SEO [Texto] - gerador-slug.html
+34. Codificador de URL [Texto] - url-encode-decode.html
+35. Codificador de entidades HTML [Texto] - html-entities.html
+36. Pré-visualizador Markdown [Texto] - markdown-preview.html
+37. Calculadora científica [Matemática] - calculadora-cientifica.html
+38. Calculadora de média [Matemática] - calculadora-media.html
+39. Calculadora de mediana e moda [Matemática] - mediana-moda.html
+40. Calculadora de desvio padrão [Matemática] - desvio-padrao.html
+41. Calculadora de frações [Matemática] - calculadora-fracoes.html
+42. Calculadora de MDC e MMC [Matemática] - mdc-mmc.html
+43. Verificador de números primos [Matemática] - numeros-primos.html
+44. Conversor de bases numéricas [Matemática] - bases-numericas.html
+45. Resolvedor de equações quadráticas [Matemática] - equacao-quadratica.html
+46. Calculadora de proporções [Matemática] - calculadora-proporcoes.html
+47. Formatador e validador JSON [Programadores] - formatador-json.html
+48. Minificador JSON [Programadores] - minificador-json.html
+49. Formatador HTML [Programadores] - formatador-html.html
+50. Formatador CSS [Programadores] - formatador-css.html
+51. Formatador JavaScript [Programadores] - formatador-javascript.html
+52. Testador de expressões regulares [Programadores] - testador-regex.html
+53. Gerador de UUID [Programadores] - gerador-uuid.html
+54. Gerador de Hash SHA-256 [Programadores] - hash-sha256.html
+55. Conversor HEX RGB HSL [Programadores] - conversor-cores.html
+56. Conversor de timestamp [Programadores] - conversor-timestamp.html
+57. Codificador Base64 de texto [Programadores] - base64-texto.html
+58. Validador básico de HTML [Programadores] - validador-html.html
+59. Visualizador CSV [Ficheiros] - visualizador-csv.html
+60. Conversor CSV para JSON [Ficheiros] - csv-json.html
+61. Conversor JSON para CSV [Ficheiros] - json-csv.html
+62. Validador XML [Ficheiros] - validador-xml.html
+63. Informações de ficheiros [Ficheiros] - info-ficheiros.html
+64. Calculadora de hash de ficheiros [Ficheiros] - hash-ficheiros.html
+65. Codificador de ficheiros para Base64 [Ficheiros] - ficheiro-base64.html
+66. Criador e extrator ZIP [Ficheiros] - zip-ficheiros.html
+67. Calculadora de diferença entre datas [Utilidades] - diferenca-datas.html
+68. Calculadora de idade [Utilidades] - calculadora-idade.html
+69. Temporizador regressivo [Utilidades] - temporizador-regressivo.html
+70. Relógio mundial [Utilidades] - relogio-mundial.html
