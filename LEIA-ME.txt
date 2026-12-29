@@ -1,0 +1,30 @@
+FREETOOLBOX — PACOTE ATUALIZADO
+
+Estrutura:
+- index.html: catálogo de 94 ferramentas organizado por categoria.
+- style.css e catalog-fix.css: estilos da página inicial.
+- tool-pages.css: estilos comuns das páginas individuais.
+- app.js: funcionalidades das ferramentas originais da homepage.
+- assets/tool-engine.js: motor das 70 ferramentas adicionais.
+- LISTA-FERRAMENTAS.txt: lista oficial das 94 ferramentas.
+- sitemap.xml e robots.txt: ficheiros de indexação.
+
+ANÚNCIOS:
+Cada página individual contém dois espaços reservados identificados como “Publicidade”.
+São apenas espaços visuais. Para apresentar anúncios reais, insere o código oficial da plataforma de publicidade, respeitando as políticas e as páginas legais.
+
+VALIDAÇÃO:
+- 94 cartões no catálogo.
+- 94 destinos HTML únicos e existentes.
+- 94 títulos únicos no catálogo.
+- 70 páginas ligadas ao motor de ferramentas, com 70 casos correspondentes.
+- Todos os 94 destinos têm dois espaços publicitários e a folha de estilos comum.
+- Referências locais verificadas sem caminhos quebrados.
+- app.js e assets/tool-engine.js passaram a verificação de sintaxe Node.js.
+
+LIMITAÇÃO:
+A validação acima é estática. Não substitui testes funcionais em Chrome/Firefox com uploads reais, nem garante ausência absoluta de erros em todos os dispositivos.
+Algumas ferramentas carregam bibliotecas externas por CDN e necessitam de internet.
+
+PUBLICAÇÃO:
+Envia os ficheiros mantendo a estrutura de pastas. Não elimines a pasta assets.

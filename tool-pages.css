@@ -1,0 +1,31 @@
+
+/* FreeToolBox: estilos comuns das páginas individuais */
+:root{color-scheme:light}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#202923;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+body>header{min-height:68px;padding:0 max(5%,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #edf0ed;background:#fff}
+body>header a,.site-header a{color:#202923;text-decoration:none;font-weight:750}
+body>header .back{font-size:13px;color:#276e50;background:#f6faf7;border:1px solid #e1ebe4;border-radius:8px;padding:9px 12px}
+main,.tool-page{max-width:900px;margin:38px auto 64px;padding:0 22px}
+main h1,.tool-page h1{font-size:clamp(28px,5vw,42px);line-height:1.16;letter-spacing:-1.3px;margin:18px 0 12px;color:#202923}
+main>p,.tool-page>p,.desc{color:#78837c;line-height:1.75}
+.panel,.workspace{background:#fff;border:1px solid #e8ede9;border-radius:16px;padding:24px;box-shadow:0 4px 18px rgba(25,55,35,.025)}
+.panel label,.workspace label{display:block;margin:12px 0 7px;color:#34443a;font-weight:650}
+.panel input:not([type=checkbox]):not([type=radio]),.panel textarea,.panel select,.workspace input:not([type=checkbox]):not([type=range]),.workspace textarea,.workspace select{width:100%;max-width:100%;box-sizing:border-box;padding:12px;border:1px solid #dfe8e1;border-radius:9px;background:#fff;color:#202923;font:inherit}
+.panel textarea,.workspace textarea{min-height:120px;resize:vertical}
+.panel button,.workspace button,main button{border:0;border-radius:9px;padding:11px 17px;background:#16845f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.panel button:hover,.workspace button:hover,main button:hover{background:#116b4c}
+.panel button.secondary,.workspace button.secondary,main button.secondary{background:#eaf5ef;color:#205b43}
+.panel button.secondary:hover,.workspace button.secondary:hover{background:#dcefe4}
+.panel input[type=checkbox],.workspace input[type=checkbox]{width:18px;height:18px;accent-color:#16845f}
+.result,.output{background:#f3f8f4;border:1px solid #e8f0ea;border-radius:10px;padding:14px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.status,.muted{color:#78837c;font-size:.9rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.crumb{color:#16845f;font-size:12px;font-weight:750;letter-spacing:1px;text-transform:uppercase}
+.page-ad{max-width:900px;min-height:90px;margin:24px auto;padding:8px 22px;box-sizing:border-box;display:grid;place-items:center}
+.page-ad-inner{width:100%;min-height:90px;display:grid;place-items:center;border:1px solid #edf0ed;border-radius:10px;background:#fcfdfc;color:#a0aaa3;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+body>footer{max-width:900px;margin:40px auto 0;padding:24px 22px;border-top:1px solid #edf0ed;color:#78837c;font-size:12px}
+a{color:#276e50}
+a:hover{color:#116b4c}
+@media(max-width:600px){body>header{min-height:62px;padding:0 17px}.brand,.logo{font-size:19px}main,.tool-page{margin:26px auto 48px;padding:0 17px}.panel,.workspace{padding:18px}.page-ad{padding:8px 17px}}

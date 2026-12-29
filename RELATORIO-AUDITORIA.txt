@@ -1,0 +1,32 @@
+RELATÓRIO DE AUDITORIA ESTÁTICA — FREETOOLBOX
+Data: 2026-12-29
+
+RESULTADOS
+- Cartões no catálogo: 94
+- Destinos HTML únicos: 94
+- Títulos únicos: 94
+- Destinos em falta: 0
+- Referências locais quebradas: 0
+- Páginas sem os dois espaços publicitários: 0
+- Páginas sem a folha de estilos comum: 0
+- Páginas ligadas ao motor JS: 70
+- Casos de ferramentas no motor: 70
+- Casos de motor em falta: 0
+- Sintaxe app.js: 0
+- Sintaxe assets/tool-engine.js: 0
+- Sitemap XML: válido.
+
+ALTERAÇÕES
+- Corrigidos os 70 caminhos do catálogo que apontavam para uma pasta inexistente.
+- Criado tool-pages.css para uniformizar as páginas individuais.
+- Adicionados dois espaços reservados para publicidade a cada uma das 94 páginas do catálogo.
+- Corrigidos links de regresso à homepage e referências relativas ../assets.
+- Corrigido acesso opcional ao campo de ficheiro no motor.
+- Adicionada proteção para falha de canvas.toBlob.
+- Atualizado sitemap.xml e robots.txt.
+- Atualizada a lista de ferramentas e documentação.
+- Removido README.txt redundante; README.md mantido.
+
+LIMITES IMPORTANTES
+Esta é uma auditoria estática. Não foi possível executar uma sessão completa de testes funcionais em navegador para as 94 ferramentas, com uploads e resultados reais. Portanto, este relatório não certifica ausência absoluta de erros.
+Os espaços publicitários são placeholders; não contêm código AdSense nem de outra rede.

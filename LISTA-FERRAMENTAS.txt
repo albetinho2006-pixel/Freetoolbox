@@ -1,0 +1,98 @@
+FREETOOLBOX — CATÁLOGO OFICIAL (94 FERRAMENTAS)
+
+Todas as páginas abaixo são únicas no catálogo e têm um endereço HTML individual.
+
+01. Compressor de imagens [Imagens] - compressor-imagens.html
+02. JPG para PNG [Imagens] - jpg-para-png.html
+03. PNG para WebP [Imagens] - png-para-webp.html
+04. Redimensionar para redes sociais [Imagens] - redimensionar-redes-sociais.html
+05. Redimensionar imagem [Imagens] - redimensionar-imagem.html
+06. WebP para JPG [Imagens] - webp-para-jpg.html
+07. Imagem quadrada [Imagens] - imagem-quadrada.html
+08. Criar favicon [Imagens] - criar-favicon.html
+09. Texto em imagem [Imagens] - texto-em-imagem.html
+10. Desfocar imagem [Imagens] - desfocar-imagem.html
+11. Ajustar brilho e contraste [Imagens] - brilho-contraste.html
+12. Preto e branco [Imagens] - preto-e-branco.html
+13. Consultar metadados de imagem [Imagens] - metadados-imagem.html
+14. Espelhar imagens [Imagens] - espelhar-imagens.html
+15. Cortar imagens [Imagens] - cortar-imagens.html
+16. Marca de água em imagem [Imagens] - marca-de-agua-imagem.html
+17. Identificar cores [Imagens] - identificar-cores.html
+18. Rodar imagens [Imagens] - rodar-imagens.html
+19. Extrair paleta de imagem [Imagens] - paleta-imagem.html
+20. Gerador de QR Code [Utilitários] - gerador-qr-code.html
+21. Cronómetro [Utilitários] - cronometro.html
+22. Gerador de palavras-passe [Utilitários] - gerador-palavras-passe.html
+23. Conversor de unidades [Utilitários] - conversor-unidades.html
+24. Conversor de timestamp [Utilitários] - conversor-timestamp.html
+25. Calculadora de idade [Utilitários] - calculadora-idade.html
+26. Diferença entre datas [Utilitários] - diferenca-datas.html
+27. Temporizador regressivo [Utilitários] - temporizador-regressivo.html
+28. Relógio mundial [Utilitários] - relogio-mundial.html
+29. Contador de texto [Texto] - contador-texto.html
+30. Contador de palavras [Texto] - contador-palavras.html
+31. Comparar textos [Texto] - comparar-textos.html
+32. Remover espaços duplicados [Texto] - remover-espacos.html
+33. Maiúsculas e minúsculas [Texto] - maiusculas-minusculas.html
+34. Remover linhas duplicadas [Texto] - remover-linhas-duplicadas.html
+35. Ordenar linhas [Texto] - ordenar-linhas.html
+36. Gerador de slug SEO [Texto] - gerador-slug.html
+37. Inverter palavras [Texto] - inverter-palavras.html
+38. Remover linhas vazias [Texto] - remover-linhas-vazias.html
+39. Inverter texto [Texto] - inverter-texto.html
+40. Localizar e substituir [Texto] - localizar-substituir.html
+41. Contador de linhas [Texto] - contador-linhas.html
+42. Pré-visualizador Markdown [Texto] - markdown-preview.html
+43. Numerar linhas [Texto] - numerar-linhas.html
+44. Calculadora de percentagens [Matemática] - calculadora-percentagens.html
+45. Regra de três [Matemática] - regra-de-tres.html
+46. Calculadora de descontos [Matemática] - calculadora-descontos.html
+47. Calculadora de juros [Matemática] - calculadora-juros.html
+48. Calculadora de mediana e moda [Matemática] - mediana-moda.html
+49. Calculadora de média [Matemática] - calculadora-media.html
+50. Verificador de números primos [Matemática] - numeros-primos.html
+51. MDC e MMC [Matemática] - mdc-mmc.html
+52. Calculadora de desvio padrão [Matemática] - desvio-padrao.html
+53. Equação quadrática [Matemática] - equacao-quadratica.html
+54. Calculadora de frações [Matemática] - calculadora-fracoes.html
+55. Calculadora científica [Matemática] - calculadora-cientifica.html
+56. Calculadora de proporções [Matemática] - calculadora-proporcoes.html
+57. Rodar PDF [Pdf] - rodar-pdf.html
+58. JPG para PDF [Pdf] - jpg-para-pdf.html
+59. PDF para JPG [Pdf] - pdf-para-jpg.html
+60. Duplicar páginas PDF [Pdf] - duplicar-paginas-pdf.html
+61. Eliminar páginas PDF [Pdf] - eliminar-paginas-pdf.html
+62. Numerar páginas PDF [Pdf] - numerar-paginas-pdf.html
+63. Adicionar texto ao PDF [Pdf] - adicionar-texto-pdf.html
+64. Extrair páginas PDF [Pdf] - extrair-paginas-pdf.html
+65. Inserir imagem em PDF [Pdf] - inserir-imagem-pdf.html
+66. Reordenar páginas PDF [Pdf] - reordenar-paginas-pdf.html
+67. Assinar PDF [Pdf] - assinar-pdf.html
+68. Cortar margens PDF [Pdf] - cortar-margens-pdf.html
+69. Consultar metadados PDF [Pdf] - metadados-pdf.html
+70. Anotar PDF [Pdf] - anotar-pdf.html
+71. Marca de água em PDF [Pdf] - marca-agua-pdf.html
+72. Verificador de palavras-passe [Segurança] - verificador-palavra-passe.html
+73. Conversor de bases numéricas [Programadores] - bases-numericas.html
+74. Formatador HTML [Programadores] - formatador-html.html
+75. Conversor de cores [Programadores] - conversor-cores.html
+76. Gerador de hash SHA-256 [Programadores] - hash-sha256.html
+77. Base64 para texto [Programadores] - base64-texto.html
+78. Testador de expressões regulares [Programadores] - testador-regex.html
+79. Formatador JSON [Programadores] - formatador-json.html
+80. Minificador JSON [Programadores] - minificador-json.html
+81. Formatador JavaScript [Programadores] - formatador-javascript.html
+82. Codificar e descodificar URL [Programadores] - url-encode-decode.html
+83. Entidades HTML [Programadores] - html-entities.html
+84. Validador HTML [Programadores] - validador-html.html
+85. Formatador CSS [Programadores] - formatador-css.html
+86. Gerador UUID [Programadores] - gerador-uuid.html
+87. CSV para JSON [Ficheiros] - csv-json.html
+88. Criar e extrair ZIP [Ficheiros] - zip-ficheiros.html
+89. Visualizador CSV [Ficheiros] - visualizador-csv.html
+90. Ficheiro para Base64 [Ficheiros] - ficheiro-base64.html
+91. Informações de ficheiros [Ficheiros] - info-ficheiros.html
+92. JSON para CSV [Ficheiros] - json-csv.html
+93. Hash de ficheiros [Ficheiros] - hash-ficheiros.html
+94. Validador XML [Ficheiros] - validador-xml.html
