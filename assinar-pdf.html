@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assinar PDF com desenho grátis online | FreeToolBox</title>
-<meta name="description" content="Desenha uma assinatura e guarda-a como imagem PNG. Para PDF, usa o fluxo de anotação. Utiliza grátis no FreeToolBox, diretamente no navegador.">
+<meta name="description" content="Desenha a tua assinatura e incorpora-a numa página de um PDF diretamente no navegador.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://albetinho2006-pixel-freetoolbox.vercel.app/assinar-pdf.html">
 <link rel="stylesheet" href="assets/style.css">
@@ -11,11 +11,11 @@
 </head>
 <body data-tool="assinar-pdf">
 <header><a class="brand" href="../index.html">FreeToolBox</a><a class="back" href="../index.html">← Todas as ferramentas</a></header>
-<main><div class="crumb">PDF / Ferramenta gratuita</div><h1>Assinar PDF com desenho</h1><p class="desc">Desenha uma assinatura e guarda-a como imagem PNG. Para PDF, usa o fluxo de anotação. Processamento no teu navegador, sem conta.</p>
+<main><div class="crumb">PDF / Ferramenta gratuita</div><h1>Assinar PDF com desenho</h1><p class="desc">Desenha a assinatura, escolhe a página e incorpora-a no documento PDF. O processamento é feito no navegador.</p>
 <section class="panel"><label for="file">Ficheiro</label><input id="file" type="file" accept="application/pdf,.pdf">
 <button id="run">Executar ferramenta</button><button class="secondary" id="download">Descarregar resultado TXT</button>
 <div class="output" id="output" aria-live="polite">O resultado aparecerá aqui.</div><div class="status" id="status">Os teus dados são processados localmente sempre que possível.</div>
 </section>
 </main><footer>FreeToolBox · Ferramentas gratuitas para todos</footer>
-<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="assets/tool-engine.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script>const sig=document.getElementById("signature"),ctx=sig.getContext("2d");ctx.strokeStyle="#17231b";ctx.lineWidth=3;ctx.lineCap="round";ctx.lineJoin="round";let drawing=false;function point(e){const r=sig.getBoundingClientRect();return {x:(e.clientX-r.left)*sig.width/r.width,y:(e.clientY-r.top)*sig.height/r.height}}sig.addEventListener("pointerdown",e=>{drawing=true;sig.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});sig.addEventListener("pointermove",e=>{if(!drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();sig.dataset.signed="1"});["pointerup","pointercancel"].forEach(n=>sig.addEventListener(n,()=>drawing=false));document.getElementById("clearSignature").addEventListener("click",()=>{ctx.clearRect(0,0,sig.width,sig.height);delete sig.dataset.signed});</script><script src="assets/tool-engine.js"></script>
 </body></html>
