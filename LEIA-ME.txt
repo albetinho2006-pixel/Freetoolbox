@@ -1,34 +1,13 @@
-FREETOOLBOX - PACOTE DE 70 FERRAMENTAS ADICIONAIS
+FREETOOLBOX — 23 páginas HTML adicionais
 
-Conteúdo:
-- 70 páginas HTML individuais.
-- assets/style.css: estilo partilhado.
-- assets/tool-engine.js: lógica de funcionamento.
-- Cada página tem título, descrição, canonical e schema básico.
+Copie os ficheiros HTML para a mesma pasta de index.html e style.css.
+Não substitua index.html, style.css nem app.js.
 
-INSTALAÇÃO:
-1. Extrai este ZIP.
-2. Envia as 70 páginas HTML para a mesma pasta onde está o index.html atual.
-3. Envia a pasta assets para essa mesma pasta. Se já existir assets, copia os dois ficheiros para dentro dela sem apagar os ficheiros existentes.
-4. Não substituas o index.html, app.js ou style.css atual.
-5. Testa cada página antes de a adicionar à homepage.
+Páginas:
 
-DEPENDÊNCIAS:
-- As ferramentas PDF usam pdf-lib através de CDN (unpkg).
-- Criador/extrator ZIP usa JSZip através de CDN (cdnjs).
-- Estas ferramentas precisam de internet para carregar a biblioteca. O processamento dos ficheiros é feito no navegador.
-- As restantes ferramentas usam APIs nativas do navegador e JavaScript.
+NOTAS:
+- páginas PDF carregam bibliotecas por CDN e precisam de internet.
+- cada página precisa ser ligada ao catálogo do index.html e adicionada ao sitemap.xml.
+- testar tudo no navegador antes de anunciar como funcional.
 
-LIMITAÇÕES IMPORTANTES:
-- Esta é uma primeira versão funcional, não uma certificação de precisão para uso profissional.
-- O CSV suporta o formato simples separado por vírgulas; CSVs complexos com aspas e vírgulas internas podem precisar de melhorias.
-- O formatador HTML/CSS/JavaScript é básico.
-- O validador HTML verifica apenas estrutura básica.
-- A ferramenta de assinatura PDF ainda não incorpora a assinatura no PDF; disponibiliza o fluxo de preparação/assinatura indicado na página.
-- O editor de anotações PDF adiciona texto simples, não oferece edição avançada.
-- O PDF-lib não rasteriza nem converte páginas para imagem.
-- Testa em Android e computador. Algumas funções podem variar conforme o navegador.
-
-IMPORTANTE:
-Este pacote não altera automaticamente a homepage, sitemap.xml ou robots.txt.
-Não substituas os ficheiros existentes do projeto. Integra os links na homepage apenas depois dos testes.
+Removidas: remover-fundo.html, encurtador-links.html e conversor-moedas.html.
