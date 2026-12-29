@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Contador de Palavras e Caracteres Online Grátis | FreeToolBox</title>
+
+  <meta name="description" content="Conta palavras, caracteres, frases e estima o tempo de leitura gratuitamente. Contador de texto online, rápido e sem registo.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://albetinho2006-pixel-freetoolbox.vercel.app/contador-texto.html">
+  <link rel="stylesheet" href="style.css">
+
+  <meta property="og:title" content="Contador de Texto Online Grátis">
+  <meta property="og:description" content="Conta palavras e caracteres gratuitamente.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Contador de Texto FreeToolBox",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">
+    FreeToolBox<span class="brand-dot">.</span>
+  </a>
+  <span class="tag">Ferramentas gratuitas</span>
+</header>
+
+<main>
+
+<section class="workspace active">
+  <a class="back" href="index.html">← Todas as ferramentas</a>
+
+  <h1>Contador de Palavras e Caracteres Online</h1>
+
+  <p>
+    Conta palavras, caracteres e frases instantaneamente.
+    Uma ferramenta gratuita para estudantes, escritores,
+    profissionais e qualquer pessoa que trabalhe com textos.
+  </p>
+
+  <textarea
+    id="textInput"
+    rows="9"
+    placeholder="Escreve ou cola o teu texto aqui..."
+    aria-label="Texto para contar"
+  ></textarea>
+
+  <div class="stats">
+    <div>
+      <strong id="words">0</strong>
+      <span>Palavras</span>
+    </div>
+
+    <div>
+      <strong id="chars">0</strong>
+      <span>Caracteres</span>
+    </div>
+
+    <div>
+      <strong id="sentences">0</strong>
+      <span>Frases</span>
+    </div>
+
+    <div>
+      <strong id="reading">0 min</strong>
+      <span>Tempo de leitura</span>
+    </div>
+  </div>
+
+  <button id="clearText" type="button">Limpar texto</button>
+</section>
+
+<section class="info">
+  <h2>Como funciona o contador de palavras?</h2>
+
+  <p>
+    Basta escrever ou colar o conteúdo na caixa de texto.
+    A ferramenta calcula automaticamente o número de palavras,
+    caracteres, frases e o tempo estimado de leitura.
+  </p>
+
+  <h2>Para que serve esta ferramenta?</h2>
+
+  <p>
+    É útil para trabalhos escolares, artigos, publicações
+    nas redes sociais, redações, emails e documentos.
+    Podes verificar o tamanho do teu texto sem instalar
+    qualquer programa.
+  </p>
+
+  <h2>O contador de texto é gratuito?</h2>
+
+  <p>
+    Sim. Podes utilizar a ferramenta gratuitamente,
+    sem criar uma conta e diretamente no navegador.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">
+    <a class="brand" href="index.html">
+      FreeToolBox<span class="brand-dot">.</span>
+    </a>
+    <p>Ferramentas úteis. Acesso simples.</p>
+  </div>
+
+  <nav aria-label="Navegação do rodapé">
+    <a href="about.html">Sobre</a>
+    <a href="privacy.html">Privacidade</a>
+    <a href="terms.html">Termos</a>
+    <a href="contact.html">Contacto</a>
+  </nav>
+
+  <small>© 2026 FreeToolBox. Todos os direitos reservados.</small>
+</footer>
+
+<script>
+const input = document.getElementById("textInput");
+
+function updateCounter() {
+  const text = input.value;
+  const trimmed = text.trim();
+
+  const words = trimmed
+    ? trimmed.split(/\s+/u).length
+    : 0;
+
+  const sentences = trimmed
+    ? (trimmed.match(/[.!?]+(?=\s|$)/g) || []).length
+    : 0;
+
+  document.getElementById("words").textContent = words;
+  document.getElementById("chars").textContent = text.length;
+  document.getElementById("sentences").textContent = sentences;
+  document.getElementById("reading").textContent =
+    (words / 200).toFixed(1) + " min";
+}
+
+input.addEventListener("input", updateCounter);
+
+document.getElementById("clearText").addEventListener("click", () => {
+  input.value = "";
+  updateCounter();
+});
+</script>
+
+</body>
+</html>
