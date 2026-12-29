@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Juntar PDF Grátis Online | FreeToolBox</title>
+  <meta name="description" content="Junta vários ficheiros PDF num único documento gratuitamente. Organiza os ficheiros e descarrega o PDF final online.">
+  <link rel="canonical" href="https://albetinho2006-pixel-freetoolbox.vercel.app/juntar-pdf.html">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #f5f7f6;
+      color: #202923;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 35px auto;
+    }
+
+    a {
+      color: #16834b;
+      text-decoration: none;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 24px rgba(0,0,0,.05);
+    }
+
+    h1 { margin-top: 0; font-size: 30px; }
+
+    .intro {
+      color: #66716a;
+      line-height: 1.6;
+    }
+
+    .upload {
+      display: block;
+      margin: 24px 0;
+      padding: 35px 15px;
+      border: 2px dashed #a8cbb6;
+      border-radius: 12px;
+      text-align: center;
+      background: #f8fcf9;
+    }
+
+    input[type=file] {
+      max-width: 100%;
+      margin-top: 15px;
+    }
+
+    .file-list {
+      padding: 0;
+      list-style: none;
+      margin: 20px 0;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      margin-bottom: 9px;
+      background: #f5f7f6;
+      border-radius: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .small-btn {
+      padding: 8px 10px;
+      font-size: 13px;
+      background: #e3eee7;
+      color: #17683e;
+    }
+
+    .remove-btn {
+      background: #fce8e8;
+      color: #a83232;
+    }
+
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 20px;
+      background: #16834b;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    #status {
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 14px;
+      background: #fff8e8;
+      border-radius: 9px;
+      color: #72551d;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .info {
+      margin-top: 28px;
+      line-height: 1.7;
+      color: #59645d;
+    }
+
+    footer {
+      text-align: center;
+      margin: 30px 0;
+      color: #78827b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 20px; }
+      h1 { font-size: 25px; }
+      .file-item { align-items: flex-start; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Juntar PDF - FreeToolBox",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="back" href="index.html">← Voltar à página inicial</a>
+
+    <section class="card">
+
+      <h1>Juntar PDF grátis</h1>
+
+      <p class="intro">
+        Junta vários documentos PDF num único ficheiro.
+        Escolhe os documentos, organiza a ordem e descarrega o resultado.
+      </p>
+
+      <label class="upload">
+        <strong>Seleciona os teus ficheiros PDF</strong>
+        <br>
+        <input
+          id="pdfFiles"
+          type="file"
+          accept="application/pdf,.pdf"
+          multiple
+        >
+      </label>
+
+      <h3>Documentos selecionados</h3>
+
+      <p class="intro">
+        Usa as setas para alterar a ordem dos documentos.
+      </p>
+
+      <ul id="fileList" class="file-list"></ul>
+
+      <button id="mergeBtn" disabled>
+        Juntar PDFs
+      </button>
+
+      <div id="status" role="status" aria-live="polite"></div>
+
+      <div id="downloadArea"></div>
+
+      <div class="note">
+        Os documentos são processados diretamente no navegador.
+        Os ficheiros não são enviados para o nosso servidor.
+        PDFs protegidos por palavra-passe podem não ser suportados.
+      </div>
+
+    </section>
+
+    <section class="info">
+
+      <h2>Como juntar ficheiros PDF?</h2>
+
+      <ol>
+        <li>Seleciona dois ou mais ficheiros PDF.</li>
+        <li>Organiza os documentos na ordem desejada.</li>
+        <li>Carrega em "Juntar PDFs".</li>
+        <li>Descarrega o documento final.</li>
+      </ol>
+
+      <p>
+        Junta os teus documentos de forma simples e gratuita,
+        sem instalar programas.
+      </p>
+
+    </section>
+
+    <footer>
+      FreeToolBox · Ferramentas gratuitas
+    </footer>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+  <script>
+    const fileInput = document.getElementById("pdfFiles");
+    const fileList = document.getElementById("fileList");
+    const mergeBtn = document.getElementById("mergeBtn");
+    const status = document.getElementById("status");
+    const downloadArea = document.getElementById("downloadArea");
+
+    let selectedFiles = [];
+    let outputUrl = null;
+
+    fileInput.addEventListener("change", () => {
+      const newFiles = Array.from(fileInput.files);
+
+      selectedFiles = newFiles.filter(file =>
+        file.type === "application/pdf" ||
+        file.name.toLowerCase().endsWith(".pdf")
+      );
+
+      if (newFiles.length !== selectedFiles.length) {
+        status.textContent =
+          "Alguns ficheiros foram ignorados porque não são PDFs.";
+      } else {
+        status.textContent = "";
+      }
+
+      if (selectedFiles.length > 20) {
+        selectedFiles = selectedFiles.slice(0, 20);
+        status.textContent =
+          "Foram selecionados mais de 20 PDFs. Apenas os primeiros 20 foram mantidos.";
+      }
+
+      if (outputUrl) {
+        URL.revokeObjectURL(outputUrl);
+        outputUrl = null;
+      }
+
+      downloadArea.innerHTML = "";
+      renderFiles();
+    });
+
+    function renderFiles() {
+      fileList.innerHTML = "";
+
+      selectedFiles.forEach((file, index) => {
+        const item = document.createElement("li");
+        item.className = "file-item";
+
+        const name = document.createElement("span");
+        name.textContent =
+          (index + 1) + ". " + file.name;
+
+        const actions = document.createElement("div");
+        actions.className = "file-actions";
+
+        const up = document.createElement("button");
+        up.className = "small-btn";
+        up.textContent = "↑";
+        up.title = "Mover para cima";
+        up.disabled = index === 0;
+        up.addEventListener("click", () => moveFile(index, -1));
+
+        const down = document.createElement("button");
+        down.className = "small-btn";
+        down.textContent = "↓";
+        down.title = "Mover para baixo";
+        down.disabled = index === selectedFiles.length - 1;
+        down.addEventListener("click", () => moveFile(index, 1));
+
+        const remove = document.createElement("button");
+        remove.className = "small-btn remove-btn";
+        remove.textContent = "×";
+        remove.title = "Remover ficheiro";
+        remove.addEventListener("click", () => {
+          selectedFiles.splice(index, 1);
+          renderFiles();
+        });
+
+        actions.append(up, down, remove);
+        item.append(name, actions);
+        fileList.appendChild(item);
+      });
+
+      mergeBtn.disabled = selectedFiles.length < 2;
+    }
+
+    function moveFile(index, direction) {
+      const newIndex = index + direction;
+
+      if (newIndex < 0 || newIndex >= selectedFiles.length) {
+        return;
+      }
+
+      const temp = selectedFiles[index];
+      selectedFiles[index] = selectedFiles[newIndex];
+      selectedFiles[newIndex] = temp;
+
+      renderFiles();
+    }
+
+    mergeBtn.addEventListener("click", async () => {
+      if (selectedFiles.length < 2) return;
+
+      mergeBtn.disabled = true;
+      downloadArea.innerHTML = "";
+      status.textContent = "A juntar os documentos...";
+
+      try {
+        const mergedPdf = await PDFLib.PDFDocument.create();
+
+        for (let i = 0; i < selectedFiles.length; i++) {
+          const file = selectedFiles[i];
+
+          status.textContent =
+            "A processar " + (i + 1) +
+            " de " + selectedFiles.length +
+            ": " + file.name;
+
+          const bytes = await file.arrayBuffer();
+
+          const sourcePdf = await PDFLib.PDFDocument.load(bytes, {
+            ignoreEncryption: false
+          });
+
+          const pages = await mergedPdf.copyPages(
+            sourcePdf,
+            sourcePdf.getPageIndices()
+          );
+
+          pages.forEach(page => mergedPdf.addPage(page));
+        }
+
+        const result = await mergedPdf.save();
+        const blob = new Blob([result], {
+          type: "application/pdf"
+        });
+
+        if (outputUrl) {
+          URL.revokeObjectURL(outputUrl);
+        }
+
+        outputUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = outputUrl;
+        link.download = "documentos-juntos.pdf";
+        link.className = "download";
+        link.textContent = "Descarregar PDF final";
+
+        downloadArea.appendChild(link);
+
+        status.textContent =
+          "Concluído! " + selectedFiles.length +
+          " documentos foram unidos num único PDF (" +
+          (blob.size / 1024 / 1024).toFixed(2) +
+          " MB).";
+
+      } catch (error) {
+        console.error(error);
+
+        status.textContent =
+          "Não foi possível juntar os PDFs. Verifica se os ficheiros estão válidos e não estão protegidos por palavra-passe.";
+      } finally {
+        mergeBtn.disabled = selectedFiles.length < 2;
+      }
+    });
+  </script>
+</body>
+</html>
