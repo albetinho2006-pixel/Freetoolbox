@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversor de unidades | FreeToolBox</title><meta name="description" content="Converta comprimento, massa e temperatura.">
+<link rel="canonical" href="https://albetinho2006-pixel-freetoolbox.vercel.app/conversor-unidades.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.tool-page{max-width:900px;margin:32px auto;padding:20px}.panel{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px}
+.panel label{display:block;font-weight:600;margin:13px 0 6px}.panel input:not([type=checkbox]),.panel textarea,.panel select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cfd5d1;border-radius:9px;font:inherit}
+.panel textarea{min-height:120px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{border:0;border-radius:9px;padding:11px 16px;background:#16834a;color:white;font-weight:650}button.secondary{background:#edf2ef;color:#173a29}.result{background:#f3f7f4;padding:13px;border-radius:10px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.muted{color:#667085;font-size:.93rem}
+</style></head><body>
+<header class="site-header"><div class="container"><a class="logo" href="index.html">FreeToolBox</a><nav><a href="index.html">Início</a></nav></div></header>
+<main class="tool-page"><p><a href="index.html">← Voltar às ferramentas</a></p><h1>Conversor de unidades</h1><p>Converta comprimento, massa e temperatura.</p>
+<section class="panel"><label>Categoria</label><select id="cat"><option value="length">Comprimento</option><option value="mass">Massa</option><option value="temp">Temperatura</option></select><label>Valor</label><input id="v" type="number" value="1"><div class="grid"><div><label>De</label><select id="from"></select></div><div><label>Para</label><select id="to"></select></div></div><div class="actions"><button id="go">Converter</button></div><p id="o" class="result"></p><p class="muted"></p></section>
+<section class="panel" style="margin-top:16px"><h2>Sobre esta ferramenta</h2><p>Converta comprimento, massa e temperatura. O processamento é feito no navegador sempre que possível.</p></section></main>
+<footer class="site-footer"><div class="container">FreeToolBox · Ferramentas gratuitas</div></footer>
+<script>let U={length:{m:1,km:1000,cm:.01,mm:.001,ft:.3048,mi:1609.344},mass:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523},temp:{'°C':1,'°F':1,'K':1}};function fill(){from.innerHTML=to.innerHTML='';Object.keys(U[cat.value]).forEach(k=>{from.add(new Option(k,k));to.add(new Option(k,k))});to.selectedIndex=1}cat.onchange=fill;fill();go.onclick=()=>{let x=+v.value,a=from.value,b=to.value,r;if(!v.value)return alert('Introduza um valor');if(cat.value==='temp'){let c=a==='°C'?x:a==='°F'?(x-32)*5/9:x-273.15;r=b==='°C'?c:b==='°F'?c*9/5+32:c+273.15}else r=x*U[cat.value][a]/U[cat.value][b];o.textContent='Resultado: '+r.toLocaleString('pt-PT',{maximumFractionDigits:8})+' '+b};</script></body></html>
