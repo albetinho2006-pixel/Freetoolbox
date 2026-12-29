@@ -724,3 +724,18 @@ footer small {
     transition: none !important;
   }
 }
+
+/* Categorias em colunas, mantendo os cartões e a pesquisa existentes */
+@media (min-width: 760px) {
+  .tools-section { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:22px; align-items:start; }
+  .tools-section > #catalogHead, .tools-section > #noResults { grid-column:1 / -1; }
+  .tools-section > .category-section { min-width:0; padding:20px; border:1px solid var(--border); border-radius:16px; background:#fff; }
+  .tools-section > .category-section .tools-head { align-items:center; margin-bottom:18px; }
+  .tools-section > .category-section .tools-head h2 { font-size:22px; }
+  .tools-section > .category-section .tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .tools-section > .category-section .tool-card { min-height:235px; padding:17px; }
+}
+@media (max-width: 759px) {
+  .tools-section { display:block; }
+  .tools-section > .category-section { margin-bottom:22px; }
+}
