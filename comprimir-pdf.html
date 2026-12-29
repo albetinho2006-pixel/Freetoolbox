@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprimir PDF Grátis Online | FreeToolBox</title>
+  <meta name="description" content="Comprime ficheiros PDF gratuitamente no teu navegador, sem enviar os documentos para um servidor.">
+  <link rel="canonical" href="https://albetinho2006-pixel-freetoolbox.vercel.app/comprimir-pdf.html">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #f5f7f6;
+      color: #202923;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 35px auto;
+    }
+
+    a {
+      color: #16834b;
+      text-decoration: none;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 24px rgba(0,0,0,.05);
+    }
+
+    h1 { margin-top: 0; font-size: 30px; }
+
+    .intro {
+      color: #66716a;
+      line-height: 1.6;
+    }
+
+    .upload {
+      display: block;
+      margin: 24px 0;
+      padding: 35px 15px;
+      border: 2px dashed #a8cbb6;
+      border-radius: 12px;
+      text-align: center;
+      background: #f8fcf9;
+    }
+
+    input[type=file] {
+      max-width: 100%;
+      margin-top: 15px;
+    }
+
+    .setting { margin: 22px 0; }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: #16834b;
+    }
+
+    button, .download {
+      display: inline-block;
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 20px;
+      background: #16834b;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .download { margin-top: 15px; }
+
+    #status {
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 14px;
+      background: #fff8e8;
+      border-radius: 9px;
+      color: #72551d;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .info {
+      margin-top: 28px;
+      line-height: 1.7;
+      color: #59645d;
+    }
+
+    footer {
+      text-align: center;
+      margin: 30px 0;
+      color: #78827b;
+      font-size: 13px;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Comprimir PDF - FreeToolBox",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="back" href="index.html">← Voltar à página inicial</a>
+
+    <section class="card">
+
+      <h1>Comprimir PDF grátis</h1>
+
+      <p class="intro">
+        Reduz o tamanho dos teus ficheiros PDF diretamente no navegador,
+        sem precisares de instalar programas.
+      </p>
+
+      <label class="upload">
+        <strong>Escolhe o teu ficheiro PDF</strong>
+        <br>
+        <input id="pdfFile" type="file" accept="application/pdf,.pdf">
+      </label>
+
+      <div class="setting">
+        <label for="quality">
+          Qualidade das imagens:
+          <strong id="qualityValue">65%</strong>
+        </label>
+
+        <input id="quality" type="range" min="30" max="90" value="65">
+
+        <p class="intro">
+          Uma qualidade menor pode produzir um ficheiro mais pequeno.
+        </p>
+      </div>
+
+      <button id="compressBtn" disabled>
+        Comprimir PDF
+      </button>
+
+      <div id="status" role="status" aria-live="polite"></div>
+
+      <div id="downloadArea"></div>
+
+      <div class="note">
+        Nota: este método transforma as páginas em imagens.
+        O texto deixa de poder ser selecionado ou pesquisado,
+        e formulários ou assinaturas digitais podem deixar de funcionar.
+        O resultado pode até ficar maior em alguns documentos.
+      </div>
+
+    </section>
+
+    <section class="info">
+
+      <h2>Como comprimir um PDF?</h2>
+
+      <ol>
+        <li>Seleciona um ficheiro PDF.</li>
+        <li>Ajusta a qualidade das imagens.</li>
+        <li>Carrega em "Comprimir PDF".</li>
+        <li>Descarrega o novo ficheiro.</li>
+      </ol>
+
+      <p>
+        O processamento é feito no teu navegador.
+        Os ficheiros não são enviados para o nosso servidor.
+      </p>
+
+    </section>
+
+    <footer>
+      FreeToolBox · Ferramentas gratuitas
+    </footer>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    const fileInput = document.getElementById("pdfFile");
+    const qualityInput = document.getElementById("quality");
+    const qualityValue = document.getElementById("qualityValue");
+    const compressBtn = document.getElementById("compressBtn");
+    const status = document.getElementById("status");
+    const downloadArea = document.getElementById("downloadArea");
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    let selectedFile = null;
+    let outputUrl = null;
+
+    qualityInput.addEventListener("input", () => {
+      qualityValue.textContent = qualityInput.value + "%";
+    });
+
+    fileInput.addEventListener("change", () => {
+      selectedFile = fileInput.files[0] || null;
+      downloadArea.innerHTML = "";
+      status.textContent = "";
+
+      if (outputUrl) {
+        URL.revokeObjectURL(outputUrl);
+        outputUrl = null;
+      }
+
+      if (!selectedFile) {
+        compressBtn.disabled = true;
+        return;
+      }
+
+      if (
+        selectedFile.type !== "application/pdf" &&
+        !selectedFile.name.toLowerCase().endsWith(".pdf")
+      ) {
+        status.textContent = "Seleciona um ficheiro PDF válido.";
+        compressBtn.disabled = true;
+        return;
+      }
+
+      if (selectedFile.size > 25 * 1024 * 1024) {
+        status.textContent = "O ficheiro ultrapassa o limite de 25 MB.";
+        compressBtn.disabled = true;
+        return;
+      }
+
+      compressBtn.disabled = false;
+
+      status.textContent =
+        "Ficheiro selecionado: " +
+        selectedFile.name +
+        " (" +
+        (selectedFile.size / 1024 / 1024).toFixed(2) +
+        " MB)";
+    });
+
+    compressBtn.addEventListener("click", async () => {
+      if (!selectedFile) return;
+
+      compressBtn.disabled = true;
+      downloadArea.innerHTML = "";
+      status.textContent = "A preparar o documento...";
+
+      try {
+        const bytes = new Uint8Array(
+          await selectedFile.arrayBuffer()
+        );
+
+        const pdf = await pdfjsLib.getDocument({
+          data: bytes,
+          isEvalSupported: false
+        }).promise;
+
+        const { jsPDF } = window.jspdf;
+        let outputPdf = null;
+
+        const quality = Number(qualityInput.value) / 100;
+
+        for (
+          let pageNumber = 1;
+          pageNumber <= pdf.numPages;
+          pageNumber++
+        ) {
+          status.textContent =
+            "A processar página " +
+            pageNumber +
+            " de " +
+            pdf.numPages +
+            "...";
+
+          const page = await pdf.getPage(pageNumber);
+          const viewport = page.getViewport({ scale: 1.4 });
+
+          const canvas = document.createElement("canvas");
+          const context = canvas.getContext("2d");
+
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+
+          await page.render({
+            canvasContext: context,
+            viewport: viewport
+          }).promise;
+
+          const image = canvas.toDataURL("image/jpeg", quality);
+
+          const width = viewport.width * 0.75;
+          const height = viewport.height * 0.75;
+
+          const orientation =
+            width > height ? "landscape" : "portrait";
+
+          if (!outputPdf) {
+            outputPdf = new jsPDF({
+              orientation,
+              unit: "pt",
+              format: [width, height]
+            });
+          } else {
+            outputPdf.addPage(
+              [width, height],
+              orientation
+            );
+          }
+
+          outputPdf.addImage(
+            image,
+            "JPEG",
+            0,
+            0,
+            width,
+            height
+          );
+
+          canvas.width = 1;
+          canvas.height = 1;
+        }
+
+        const blob = outputPdf.output("blob");
+
+        if (outputUrl) {
+          URL.revokeObjectURL(outputUrl);
+        }
+
+        outputUrl = URL.createObjectURL(blob);
+
+        const originalSize = selectedFile.size;
+        const newSize = blob.size;
+
+        const difference =
+          ((originalSize - newSize) / originalSize) * 100;
+
+        status.textContent =
+          "Concluído! Tamanho original: " +
+          (originalSize / 1024 / 1024).toFixed(2) +
+          " MB. Novo tamanho: " +
+          (newSize / 1024 / 1024).toFixed(2) +
+          " MB. " +
+          (
+            difference >= 0
+              ? "Redução de " + difference.toFixed(1) + "%."
+              : "O novo ficheiro ficou " +
+                Math.abs(difference).toFixed(1) +
+                "% maior."
+          );
+
+        const link = document.createElement("a");
+
+        link.href = outputUrl;
+
+        link.download =
+          selectedFile.name.replace(/\.pdf$/i, "") +
+          "-comprimido.pdf";
+
+        link.className = "download";
+        link.textContent = "Descarregar PDF comprimido";
+
+        downloadArea.appendChild(link);
+
+      } catch (error) {
+        console.error(error);
+
+        status.textContent =
+          "Não foi possível processar este PDF. Experimenta outro ficheiro.";
+
+      } finally {
+        compressBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
