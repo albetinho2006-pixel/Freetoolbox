@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dividir PDF Grátis Online | FreeToolBox</title>
+  <meta name="description" content="Divide ficheiros PDF gratuitamente. Extrai páginas específicas ou intervalos e descarrega novos documentos PDF online.">
+  <link rel="canonical" href="https://albetinho2006-pixel-freetoolbox.vercel.app/dividir-pdf.html">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #f5f7f6;
+      color: #202923;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 35px auto;
+    }
+
+    a {
+      color: #16834b;
+      text-decoration: none;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 24px rgba(0,0,0,.05);
+    }
+
+    h1 { margin-top: 0; font-size: 30px; }
+
+    .intro {
+      color: #66716a;
+      line-height: 1.6;
+    }
+
+    .upload {
+      display: block;
+      margin: 24px 0;
+      padding: 35px 15px;
+      border: 2px dashed #a8cbb6;
+      border-radius: 12px;
+      text-align: center;
+      background: #f8fcf9;
+    }
+
+    input[type=file] {
+      max-width: 100%;
+      margin-top: 15px;
+    }
+
+    input[type=text] {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border: 1px solid #d6dfd9;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    button, .download {
+      display: inline-block;
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 20px;
+      background: #16834b;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+      margin-top: 12px;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    #status {
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 14px;
+      background: #fff8e8;
+      border-radius: 9px;
+      color: #72551d;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .info {
+      margin-top: 28px;
+      line-height: 1.7;
+      color: #59645d;
+    }
+
+    footer {
+      text-align: center;
+      margin: 30px 0;
+      color: #78827b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 20px; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Dividir PDF - FreeToolBox",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="back" href="index.html">← Voltar à página inicial</a>
+
+    <section class="card">
+
+      <h1>Dividir PDF grátis</h1>
+
+      <p class="intro">
+        Extrai páginas específicas de um documento PDF
+        e cria um novo ficheiro apenas com as páginas escolhidas.
+      </p>
+
+      <label class="upload">
+        <strong>Seleciona o teu ficheiro PDF</strong>
+        <br>
+        <input
+          id="pdfFile"
+          type="file"
+          accept="application/pdf,.pdf"
+        >
+      </label>
+
+      <div id="fileInfo" class="intro">
+        Nenhum documento selecionado.
+      </div>
+
+      <label for="pages">
+        <strong>Páginas que pretendes extrair</strong>
+      </label>
+
+      <input
+        id="pages"
+        type="text"
+        placeholder="Exemplo: 1,3,5-8"
+        autocomplete="off"
+      >
+
+      <p class="intro">
+        Separa páginas com vírgulas e utiliza hífen para intervalos.
+        Exemplo: 1,3,5-8.
+      </p>
+
+      <button id="splitBtn" disabled>
+        Dividir PDF
+      </button>
+
+      <div id="status" role="status" aria-live="polite"></div>
+
+      <div id="downloadArea"></div>
+
+      <div class="note">
+        O documento é processado diretamente no teu navegador.
+        As páginas selecionadas mantêm o conteúdo PDF original.
+        Documentos protegidos por palavra-passe podem não ser suportados.
+      </div>
+
+    </section>
+
+    <section class="info">
+
+      <h2>Como dividir um PDF?</h2>
+
+      <ol>
+        <li>Seleciona um documento PDF.</li>
+        <li>Escreve as páginas que pretendes extrair.</li>
+        <li>Carrega em "Dividir PDF".</li>
+        <li>Descarrega o novo documento.</li>
+      </ol>
+
+      <p>
+        Uma ferramenta gratuita para separar páginas
+        sem instalar programas.
+      </p>
+
+    </section>
+
+    <footer>
+      FreeToolBox · Ferramentas gratuitas
+    </footer>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+  <script>
+    const fileInput = document.getElementById("pdfFile");
+    const pagesInput = document.getElementById("pages");
+    const fileInfo = document.getElementById("fileInfo");
+    const splitBtn = document.getElementById("splitBtn");
+    const status = document.getElementById("status");
+    const downloadArea = document.getElementById("downloadArea");
+
+    let selectedFile = null;
+    let totalPages = 0;
+    let outputUrl = null;
+
+    fileInput.addEventListener("change", async () => {
+      selectedFile = fileInput.files[0] || null;
+      totalPages = 0;
+
+      splitBtn.disabled = true;
+      downloadArea.innerHTML = "";
+      status.textContent = "";
+
+      if (outputUrl) {
+        URL.revokeObjectURL(outputUrl);
+        outputUrl = null;
+      }
+
+      if (!selectedFile) {
+        fileInfo.textContent = "Nenhum documento selecionado.";
+        return;
+      }
+
+      if (
+        selectedFile.type !== "application/pdf" &&
+        !selectedFile.name.toLowerCase().endsWith(".pdf")
+      ) {
+        fileInfo.textContent = "Seleciona um ficheiro PDF válido.";
+        selectedFile = null;
+        return;
+      }
+
+      if (selectedFile.size > 50 * 1024 * 1024) {
+        fileInfo.textContent = "O ficheiro ultrapassa o limite de 50 MB.";
+        selectedFile = null;
+        return;
+      }
+
+      fileInfo.textContent = "A verificar o documento...";
+
+      try {
+        const bytes = await selectedFile.arrayBuffer();
+
+        const pdf = await PDFLib.PDFDocument.load(bytes, {
+          ignoreEncryption: false
+        });
+
+        totalPages = pdf.getPageCount();
+
+        fileInfo.textContent =
+          "Documento: " + selectedFile.name +
+          " | Total de páginas: " + totalPages;
+
+        splitBtn.disabled = false;
+
+      } catch (error) {
+        console.error(error);
+        selectedFile = null;
+        fileInfo.textContent =
+          "Não foi possível abrir este PDF. Verifica se o documento é válido e não está protegido.";
+      }
+    });
+
+    function parsePages(value, total) {
+      const result = new Set();
+
+      const parts = value.split(",");
+
+      if (!value.trim() || parts.some(part => !part.trim())) {
+        throw new Error("Indica as páginas que pretendes extrair.");
+      }
+
+      for (const part of parts) {
+        const item = part.trim();
+
+        if (/^\d+$/.test(item)) {
+          const page = Number(item);
+
+          if (page < 1 || page > total) {
+            throw new Error(
+              "A página " + page + " não existe neste documento."
+            );
+          }
+
+          result.add(page - 1);
+          continue;
+        }
+
+        const range = item.match(/^(\d+)\s*-\s*(\d+)$/);
+
+        if (!range) {
+          throw new Error(
+            "Formato inválido. Exemplo correto: 1,3,5-8."
+          );
+        }
+
+        const start = Number(range[1]);
+        const end = Number(range[2]);
+
+        if (
+          start < 1 ||
+          end > total ||
+          start > end
+        ) {
+          throw new Error(
+            "Verifica o intervalo " + item +
+            ". O documento tem " + total + " páginas."
+          );
+        }
+
+        for (let page = start; page <= end; page++) {
+          result.add(page - 1);
+        }
+      }
+
+      return Array.from(result).sort((a, b) => a - b);
+    }
+
+    splitBtn.addEventListener("click", async () => {
+      if (!selectedFile || !totalPages) return;
+
+      splitBtn.disabled = true;
+      downloadArea.innerHTML = "";
+      status.textContent = "A preparar a extração...";
+
+      try {
+        const selectedPages = parsePages(
+          pagesInput.value,
+          totalPages
+        );
+
+        if (selectedPages.length === totalPages) {
+          throw new Error(
+            "Selecionaste todas as páginas. Escolhe apenas as páginas que pretendes extrair."
+          );
+        }
+
+        const bytes = await selectedFile.arrayBuffer();
+
+        const sourcePdf = await PDFLib.PDFDocument.load(bytes, {
+          ignoreEncryption: false
+        });
+
+        const newPdf = await PDFLib.PDFDocument.create();
+
+        const copiedPages = await newPdf.copyPages(
+          sourcePdf,
+          selectedPages
+        );
+
+        copiedPages.forEach(page => newPdf.addPage(page));
+
+        status.textContent = "A criar o novo documento...";
+
+        const result = await newPdf.save();
+
+        const blob = new Blob([result], {
+          type: "application/pdf"
+        });
+
+        if (outputUrl) {
+          URL.revokeObjectURL(outputUrl);
+        }
+
+        outputUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = outputUrl;
+        link.download =
+          selectedFile.name.replace(/\.pdf$/i, "") +
+          "-paginas-extraidas.pdf";
+
+        link.className = "download";
+        link.textContent = "Descarregar PDF extraído";
+
+        downloadArea.appendChild(link);
+
+        status.textContent =
+          "Concluído! Foram extraídas " +
+          selectedPages.length +
+          " páginas.";
+
+      } catch (error) {
+        console.error(error);
+        status.textContent = error.message ||
+          "Não foi possível dividir este PDF.";
+      } finally {
+        splitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
