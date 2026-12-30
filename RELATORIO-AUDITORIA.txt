@@ -1,32 +1,45 @@
 RELATÓRIO DE AUDITORIA ESTÁTICA — FREETOOLBOX
-Data: 2026-12-29
+Data: 30 de dezembro de 2026
+Repositório: albetinho2006-pixel/Freetoolbox
+Site: https://albetinho2006-pixel-freetoolbox.vercel.app/
 
-RESULTADOS
-- Cartões no catálogo: 94
-- Destinos HTML únicos: 94
-- Títulos únicos: 94
-- Destinos em falta: 0
-- Referências locais quebradas: 0
-- Páginas sem os dois espaços publicitários: 0
-- Páginas sem a folha de estilos comum: 0
-- Páginas ligadas ao motor JS: 70
-- Casos de ferramentas no motor: 70
-- Casos de motor em falta: 0
-- Sintaxe app.js: 0
-- Sintaxe assets/tool-engine.js: 0
-- Sitemap XML: válido.
+ESTADO DO CATÁLOGO E INDEXAÇÃO
+- Ferramentas únicas no catálogo da página inicial: 97.
+- Páginas de ferramentas incluídas no sitemap: 97.
+- URLs totais no sitemap: 102 (homepage + 97 ferramentas + 4 páginas institucionais).
+- Ferramentas do sitemap sem ligação no catálogo: 0.
+- Sitemap XML: estrutura XML verificada.
+- robots.txt: permite rastreio e aponta para o sitemap.
+- Google Search Console: sitemap submetido; o utilizador confirmou 102 URLs apresentados após atualização.
+- Bing Webmaster Tools: ficheiro BingSiteAuth.xml adicionado e sitemap submetido; a plataforma indicou que os relatórios estavam em processamento.
 
-ALTERAÇÕES
-- Corrigidos os 70 caminhos do catálogo que apontavam para uma pasta inexistente.
-- Criado tool-pages.css para uniformizar as páginas individuais.
-- Adicionados dois espaços reservados para publicidade a cada uma das 94 páginas do catálogo.
-- Corrigidos links de regresso à homepage e referências relativas ../assets.
-- Corrigido acesso opcional ao campo de ficheiro no motor.
-- Adicionada proteção para falha de canvas.toBlob.
-- Atualizado sitemap.xml e robots.txt.
-- Atualizada a lista de ferramentas e documentação.
-- Removido README.txt redundante; README.md mantido.
+SEO E METADADOS
+- Página inicial: título, descrição, canonical, robots, Open Graph, Twitter e dados estruturados WebSite.
+- Páginas institucionais: títulos, descrições, canonical, robots e Open Graph.
+- Páginas de ferramentas: foram melhorados metadados, canonical, H1 e dados estruturados em vários lotes.
+- A auditoria individual de todos os 97 ficheiros HTML ainda não está certificada; não declarar que todos os metadados ou dados estruturados foram validados página a página.
 
-LIMITES IMPORTANTES
-Esta é uma auditoria estática. Não foi possível executar uma sessão completa de testes funcionais em navegador para as 94 ferramentas, com uploads e resultados reais. Portanto, este relatório não certifica ausência absoluta de erros.
-Os espaços publicitários são placeholders; não contêm código AdSense nem de outra rede.
+PRIVACIDADE E SERVIÇOS
+- privacy.html foi atualizada para descrever alojamento Vercel, Vercel Web Analytics, publicidade Google AdSense/Monetag, ficheiros processados no navegador e serviços externos.
+- terms.html, about.html e contact.html contêm páginas institucionais e formas de contacto.
+- A política de privacidade é informativa e não constitui certificação jurídica nem prova de implementação de consentimento.
+- Para tráfego do EEE, Reino Unido e Suíça, confirmar e implementar uma CMP certificada pela Google e integrada com TCF/IAB antes de apresentar anúncios personalizados quando aplicável.
+
+ANÁLISE E PUBLICIDADE
+- Código de integração Vercel Web Analytics foi adicionado ao homepage e às páginas HTML trabalhadas. A recolha em produção só deve ser considerada confirmada depois de uma implementação READY que inclua os commits e de verificação do script live.
+- O utilizador pediu para deixar a conclusão da etapa de Analytics para depois.
+- Código Google AdSense e ads.txt estão no repositório; o utilizador informou que a conta estava em preparação/revisão do site. A aprovação não está confirmada neste relatório.
+- Tag Monetag In-Page Push foi adicionada à homepage; não há confirmação de impressões ou receita.
+- O utilizador pediu para deixar a conclusão da monetização para depois.
+
+LIMITES
+- Esta auditoria é estática e baseada nos ficheiros do repositório e nas confirmações disponíveis. Não substitui testes funcionais em navegador de cada ferramenta, teste de acessibilidade, auditoria de desempenho, validação jurídica ou confirmação de indexação/ranking.
+- Não foram fabricados dados de tráfego, impressões, receitas ou aprovação de redes de anúncios.
+- O limite diário de deployments Vercel foi atingido numa tentativa anterior; por isso, a publicação dos commits mais recentes ficou pendente nessa altura. Confirmar o deployment atual antes de assumir que todas as alterações estão online.
+
+PRÓXIMOS PONTOS PENDENTES
+1. Confirmar deployment Vercel com os commits mais recentes e testar URLs live.
+2. Concluir auditoria individual dos 97 HTML (title, description, canonical, robots, H1, JSON-LD e links internos).
+3. Retomar Vercel Analytics e confirmar recolha real.
+4. Retomar AdSense/Monetag, confirmar aprovação, consentimento regional e impressões reais.
+5. Fazer testes funcionais de ferramentas em navegador, por amostragem e depois cobertura completa.
