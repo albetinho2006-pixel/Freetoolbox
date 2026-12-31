@@ -17,3 +17,7 @@ button.secondary{background:#eef2f0;color:#1f2937}button:disabled{opacity:.55;cu
 .preview{max-width:100%;height:auto;border-radius:10px;margin-top:12px}.hidden{display:none}
 footer{text-align:center;color:#94a3b8;font-size:13px;padding:30px 12px}
 @media(max-width:600px){main{margin:25px auto}.panel{padding:16px}.grid{grid-template-columns:1fr}header{padding:14px 18px}}
+
+/* Responsive ad placeholders on tool pages; ad networks are loaded separately. */
+body[data-tool] main:not(.tool-page)::before,
+body[data-tool] main:not(.tool-page)::after{content:"ESPAÇO PUBLICITÁRIO";box-sizing:border-box;width:100%;min-height:90px;margin:20px 0;display:grid;place-items:center;border:1px solid #e5ebe7;border-radius:10px;background:#fcfdfc;color:#9aa69e;font-size:10px;letter-spacing:1px;text-transform:uppercase}
