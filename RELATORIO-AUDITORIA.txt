@@ -43,3 +43,12 @@ PRÓXIMOS PONTOS PENDENTES
 3. Retomar Vercel Analytics e confirmar recolha real.
 4. Retomar AdSense/Monetag, confirmar aprovação, consentimento regional e impressões reais.
 5. PENDENTE: fazer testes funcionais de ferramentas em navegador, por amostragem e depois cobertura completa. A verificação inicial confirmou que a homepage apresenta 97 ferramentas e que a página assinar-pdf.html entrega a interface HTML, mas não executou operações com ficheiros.
+
+ATUALIZAÇÃO DA AUDITORIA SEO — 31 DE DEZEMBRO DE 2026
+- Auditoria estrutural individual concluída para as 97 páginas de ferramentas do catálogo.
+- As 97 páginas apresentam elementos title, meta description, canonical e H1.
+- Foram encontrados dados estruturados JSON-LD em 95 páginas na primeira passagem.
+- Foram adicionados dados estruturados WebApplication às páginas calculadora-descontos.html e calculadora-juros.html.
+- Após esta correção, as 97 páginas têm um bloco JSON-LD presente no código-fonte.
+- Esta verificação confirma presença dos elementos, não valida integralmente a qualidade/uniquidade das descrições, a correspondência dos canonical, a validade semântica de cada JSON-LD nem a indexação no Google.
+- A auditoria de robots, Open Graph/Twitter, links internos e validação sintática profunda de todos os dados estruturados continua por fazer.
