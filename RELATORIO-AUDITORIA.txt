@@ -38,8 +38,8 @@ LIMITES
 - O limite diário de deployments Vercel foi atingido numa tentativa anterior; por isso, a publicação dos commits mais recentes ficou pendente nessa altura. Confirmar o deployment atual antes de assumir que todas as alterações estão online.
 
 PRÓXIMOS PONTOS PENDENTES
-1. Confirmar deployment Vercel com os commits mais recentes e testar URLs live.
-2. Concluir auditoria individual dos 97 HTML (title, description, canonical, robots, H1, JSON-LD e links internos).
+1. CONCLUÍDO: deployment Vercel READY com o commit mais recente. Verificação live por pedido HTTP/scrape: homepage, assinar-pdf.html e privacy.html responderam com HTML.
+2. PENDENTE: concluir auditoria individual dos 97 HTML (title, description, canonical, robots, H1, JSON-LD e links internos). A verificação live inicial confirmou a resposta HTML de três páginas, mas não substitui a auditoria dos metadados de todos os ficheiros.
 3. Retomar Vercel Analytics e confirmar recolha real.
 4. Retomar AdSense/Monetag, confirmar aprovação, consentimento regional e impressões reais.
-5. Fazer testes funcionais de ferramentas em navegador, por amostragem e depois cobertura completa.
+5. PENDENTE: fazer testes funcionais de ferramentas em navegador, por amostragem e depois cobertura completa. A verificação inicial confirmou que a homepage apresenta 97 ferramentas e que a página assinar-pdf.html entrega a interface HTML, mas não executou operações com ficheiros.
