@@ -761,3 +761,7 @@ body:has(.tool-page){font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe U
 .tool-page .site-footer{color:#78837c;border-top:1px solid #edf0ed;padding:24px;text-align:center}
 .tool-page:before,.tool-page:after{content:"ESPAÇO PUBLICITÁRIO";box-sizing:border-box;width:100%;min-height:90px;margin:20px 0;display:grid;place-items:center;border:1px solid #edf0ed;border-radius:9px;background:#fcfdfc;color:#a0aaa3;font-size:10px;letter-spacing:1px}
 @media(max-width:600px){.site-header{min-height:62px;padding:0 17px}.site-header .container{gap:10px}.site-header .logo{font-size:19px}.tool-page{margin:26px auto 48px;padding:0 17px}.tool-page .panel{padding:18px}}
+
+/* Responsive ad placeholders on tool pages; ad networks are loaded separately. */
+body[data-tool] main:not(.tool-page)::before,
+body[data-tool] main:not(.tool-page)::after{content:"ESPAÇO PUBLICITÁRIO";box-sizing:border-box;width:100%;min-height:90px;margin:20px 0;display:grid;place-items:center;border:1px solid #e5ebe7;border-radius:10px;background:#fcfdfc;color:#9aa69e;font-size:10px;letter-spacing:1px;text-transform:uppercase}
