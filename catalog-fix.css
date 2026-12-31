@@ -12,3 +12,7 @@
 .tool-card:focus-visible { outline: 3px solid rgba(22,132,95,.28); outline-offset: 3px; }
 .tool-card[hidden], .category-section[hidden] { display: none !important; }
 @media (max-width: 560px) { .tool-card { min-height: 230px; } }
+
+/* Ícones distintos para as ferramentas de imagem */
+.image-tool-symbol { display:flex; align-items:center; justify-content:center; font-size:27px; font-weight:600; line-height:1; color:#16845F; }
+.image-tool-symbol span { display:block; }
